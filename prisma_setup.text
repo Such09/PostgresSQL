@@ -1,0 +1,88 @@
+Prisma Setup
+
+Create Project with Prisma setup
+
+*--> npm init :-  
+        npm init is a command used to initialize a new Node.js project and create a package.json file.
+
+
+*--> npm install -D prisma@7 :-
+        Is command ka matlab hai Prisma version 7 ko development dependency ke roop mein install karna.
+
+        - @7 : version of prisma ex: @6, @7, @8
+        - -D : --save-dev (Development dependency)
+
+        -D kyu use karte hain?
+            Prisma CLI ka use development ke time hota hai, jaise:
+            - Database schema banana
+            - Migration create karna
+            - Database migration apply karna
+            - Prisma Client generate karna
+            - Database inspect karna
+            Isliye ise development dependency mein install karte hain.
+
+
+*--> npm install @prisma/client@7 :-
+        - Ye Prisma Client library hai, jiska use tum apne Node.js code mein database ke saath 
+        CRUD operations karne ke liye karte ho.
+
+
+*--> npm install @prisma/adapter-neon :-
+        - Ye Prisma ka Neon database adapter hai.
+
+        - Tum Neon PostgreSQL ko cloud mein use kar rahe ho. Ye adapter Prisma ko Neon ke PostgreSQL 
+        database ke saath connection establish karne mein help karta hai.
+
+        - Prisma 7 mein database driver adapters ka use hota hai, isliye adapter ki zarurat pad sakti hai.
+
+
+*--> npx prisma init --datasource-provider postgresql --output ../generated/prisma :-
+        Ye command Prisma ko tumhare project mein initialize (setup) karne ke liye use hoti hai.
+
+        1. npx prisma init :
+            - npx → installed package ke executable command ko run karta hai.
+            - prisma → Prisma CLI.
+            - init → Prisma ka initial setup create karta hai.
+
+        2.  --datasource-provider postgresql :
+            - Iska matlab Prisma ko batana ki tumhara database PostgreSQL hai.
+            - Tum Neon use kar rahe ho, aur Neon PostgreSQL database hi hai.
+            - Isse tumhare schema.prisma mein datasource provider PostgreSQL set hota hai.
+
+        3. --output ../generated/prisma :
+            Iska matlab Prisma Client generate hone par uska output specified location par rakhna.
+            - ../ → current directory se ek folder bahar.
+            - generated/ → generated naam ka folder.
+            - prisma/ → uske andar prisma folder.
+
+
+*--> npx prisma migrate dev --name init :-
+        Ye command tumhare Prisma schema ke according database mein tables create/update karne ke 
+        liye use hoti hai, aur saath mein migration file bhi banati hai.
+
+        Isko step-by-step samjho.
+        1. npx prisma migrate dev
+            - npx → Prisma CLI run karta hai.
+            - prisma → Prisma tool.
+            - migrate → Database schema changes ko migrations ke through manage karna.
+            - dev → Development environment mein migration apply karna.
+
+        Ye command tumhare schema.prisma aur actual database ke structure ko compare karti hai.
+
+        Agar schema mein koi naya model hai, toh database mein uski table create karne ke liye SQL generate aur execute karegi.
+
+
+*--> npx prisma generate :-
+        Ye command Prisma Client generate (create) karne ke liye use hoti hai, taaki tum apne
+        Node.js code mein Prisma ke through database queries execute kar sako.
+        
+        1. prisma generate kya karta hai?
+
+        Jab tum schema.prisma mein models define karte ho:
+            model Employee {
+            id    Int    @id @default(autoincrement())
+            name  String
+            email String @unique
+            }
+
+        Prisma tumhare model ko read karta hai aur uske according Prisma Client ka code generate karta hai.
