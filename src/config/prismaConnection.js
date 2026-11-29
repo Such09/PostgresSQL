@@ -12,7 +12,7 @@ const prisma = new PrismaClient({
 
 const isConnect = async () => {
   try {
-    const result = await prisma.$queryRaw`SELECT NOW()`;
+    await prisma.$queryRaw`SELECT NOW()`;
 
   } catch (error) {
     console.log('DB connection error is: ', error.message);

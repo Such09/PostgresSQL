@@ -13,6 +13,6 @@ app.use(express.urlencoded({ extended: true, limit:"10mb"}));
 
 import { router } from "./src/router.js";
 
-app.use(`/prizma`, router);
+app.use(`/prisma`, router);
 
 export { app }

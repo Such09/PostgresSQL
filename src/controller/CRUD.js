@@ -65,15 +65,14 @@ export const update = async(req, res) => {
 // delete user
 export const deleteUser = async(req, res) => {
     try {
-        const { id, name } = req.body
+        const { id } = req.body
 
-        const result = await prisma.user.update({
+        await prisma.user.delete({
             where: { id: Number(id)},
-            data: { name: name }
         });
 
         return res.status(200).json({
-            message: "update successfully."
+            message: "user delete successfully."
         });
     } catch (error) {
         return res.status(500).json({

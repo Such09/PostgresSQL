@@ -1,16 +1,21 @@
 import { app } from "./app.js";
 import { isConnect } from "./src/config/prismaConnection.js";
 
-const port = process.env.PORT || 4000
+const port = process.env.PORT || 4000;
 
-app.listen(port, () => {
-    console.log(`app is running on port ${port}`)
-})
+const startServer = async () => {
+    try {
+        await isConnect();
 
-isConnect()
-    .then(() => {
         console.log("Database connected successfully! ✅");
-    })
-    .catch((err) => {
-        console.log('error: ', err);
-    })
+
+        app.listen(port, () => {
+            console.log(`app is running on port ${port}`);
+        });
+
+    } catch (err) {
+        console.error("Database connection failed:", err);
+    }
+};
+
+startServer();
