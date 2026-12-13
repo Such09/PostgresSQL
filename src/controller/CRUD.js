@@ -27,7 +27,9 @@ export const addUser = async (req, res) => {
 // view user
 export const fetchUser = async(req, res) => {
     try {
-        const result = await prisma.user.findMany()
+        const result = await prisma.user.findMany({
+            include: { posts: true }
+        })
 
         return res.status(200).json({
             message: "data fetch successfully.",
